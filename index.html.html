@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Оптовый заказ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a1a;min-height:100vh}
+
+.hd{background:#1a1a2e;color:#fff;padding:13px 14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.hd h1{font-size:15px;font-weight:700}
+.hd p{font-size:10px;color:#aaa;margin-top:1px}
+
+.cb{background:#fff;border-bottom:1px solid #e5e5e5;padding:9px 12px;position:sticky;top:55px;z-index:99;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb{flex:1;min-width:140px}
+.tl{font-size:10px;color:#888}
+.ta{font-size:21px;font-weight:700;color:#1a1a2e;line-height:1.1}
+.db{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;margin-top:3px}
+.dn{background:#f0f0f0;color:#888}
+.d30{background:#d4edda;color:#155724}
+.d60{background:#cce5ff;color:#004085}
+.d100{background:#1a1a2e;color:#ffd700}
+.pg{height:3px;background:#e5e5e5;border-radius:2px;margin-top:5px;overflow:hidden}
+.pf{height:100%;background:#2d6a4f;border-radius:2px;transition:width .3s}
+.bo{background:#2d6a4f;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.bo:disabled{background:#ccc;cursor:not-allowed}
+
+.cs{background:#fff;margin:9px 9px 5px;border-radius:12px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.cs h3{font-size:10px;font-weight:600;color:#aaa;margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px}
+.fr{display:flex;gap:7px;flex-wrap:wrap}
+.fg{flex:1;min-width:120px}
+.fg label{font-size:10px;color:#bbb;display:block;margin-bottom:3px}
+.fg input{width:100%;border:1.5px solid #e0e0e0;border-radius:8px;padding:7px 9px;font-size:14px;outline:none}
+.fg input:focus{border-color:#2d6a4f}
+
+.sw{margin:0 9px 5px;position:relative}
+.sw input{width:100%;border:1.5px solid #e0e0e0;border-radius:10px;padding:8px 9px 8px 32px;font-size:14px;background:#fff;outline:none}
+.sw input:focus{border-color:#2d6a4f}
+.si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#bbb;font-size:13px}
+
+.cps{display:flex;gap:5px;overflow-x:auto;padding:0 9px 7px;scrollbar-width:none}
+.cps::-webkit-scrollbar{display:none}
+.cp{flex-shrink:0;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;border:1.5px solid #e0e0e0;background:#fff;cursor:pointer;white-space:nowrap;color:#555}
+.cp.ac{color:#fff;border-color:transparent}
+
+.bs{margin:0 9px 5px}
+.bh{padding:8px 11px;border-radius:10px 10px 0 0;font-size:12px;font-weight:700;color:#fff;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.ar{transition:transform .2s;font-size:10px}
+.bh.cl .ar{transform:rotate(-90deg)}
+.sh{background:#f8f8f6;padding:4px 11px;font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #eee}
+.pi{background:#fff;border-bottom:1px solid #f0f0f0;padding:8px 11px;display:flex;align-items:center;gap:7px}
+.pi:last-child{border-radius:0 0 10px 10px;border-bottom:none}
+.pi.hq{background:#f0fdf4}
+.pin{flex:1;min-width:0}
+.pn{font-size:13px;line-height:1.3;color:#1a1a1a}
+.pp{display:flex;gap:5px;margin-top:2px;flex-wrap:wrap;align-items:center}
+.rr{font-size:10px;color:#ccc}
+.po{font-size:11px;font-weight:600}
+.p30{color:#155724}.p60{color:#004085}.p100{color:#1a1a2e}
+
+.qc{display:flex;align-items:center;flex-shrink:0}
+.qb{width:28px;height:28px;border:1.5px solid #e0e0e0;background:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#555}
+.qb.m{border-radius:8px 0 0 8px}
+.qb.p{border-radius:0 8px 8px 0;background:#2d6a4f;border-color:#2d6a4f;color:#fff;font-size:18px}
+.qb.p:active{background:#1b4332}.qb.m:active{background:#f0f0f0}
+.qi{width:32px;height:28px;border:1.5px solid #e0e0e0;border-left:none;border-right:none;text-align:center;font-size:13px;font-weight:600;outline:none}
+
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200}
+.ov.op{display:flex;align-items:flex-end}
+.md{background:#fff;border-radius:18px 18px 0 0;width:100%;max-height:90vh;overflow-y:auto;padding:16px;position:relative}
+.mh{width:34px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 12px}
+.md h2{font-size:16px;font-weight:700;margin-bottom:12px;color:#1a1a2e}
+.oi{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 0;border-bottom:1px solid #f0f0f0;gap:6px}
+.on{font-size:12px;color:#333;flex:1}
+.od{font-size:10px;color:#aaa;margin-top:1px}
+.ot{font-size:13px;font-weight:700;color:#1a1a2e;white-space:nowrap}
+.mt{margin-top:12px;background:#f8f8f6;border-radius:10px;padding:11px}
+.mr{display:flex;justify-content:space-between;padding:3px 0;font-size:12px;color:#666}
+.mr.fn{font-size:15px;font-weight:700;color:#1a1a2e;padding-top:7px;border-top:1px solid #e5e5e5;margin-top:3px}
+.csum{background:#e8f4fd;border-radius:8px;padding:9px;margin-bottom:11px;font-size:12px;color:#004085}
+
+.sb{width:100%;border:none;padding:12px;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;margin-top:7px;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+.sb.tg{background:#0088cc}
+.sb.wa{background:#25D366}
+.sb.cp2{background:#555}
+.sb:hover{opacity:.9}
+
+.xb{position:absolute;top:14px;right:14px;background:#f0f0f0;border:none;width:28px;height:28px;border-radius:50%;font-size:15px;cursor:pointer;color:#555;display:flex;align-items:center;justify-content:center}
+.bi.cl{display:none}
+.nt{font-size:10px;color:#bbb;text-align:center;padding:5px 9px 40px}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <h1>📦 Оптовый прайс</h1>
+  <p>124 позиции · Sol Sol · Happy Hair · BB Gloss · IQ Hair · Civitarese · Felps и др.</p>
+</div>
+
+<div class="cb">
+  <div class="tb">
+    <div class="tl">Итог заказа (опт цена)</div>
+    <div class="ta" id="ta">0 ₽</div>
+    <span class="db dn" id="db">Нет скидки</span>
+    <div class="pg"><div class="pf" id="pf" style="width:0%"></div></div>
+  </div>
+  <button class="bo" id="bo" disabled onclick="openM()">Оформить →</button>
+</div>
+
+<div class="cs">
+  <h3>Данные клиента</h3>
+  <div class="fr">
+    <div class="fg"><label>Имя / Компания *</label><input type="text" id="cn" placeholder="Ваше имя"></div>
+    <div class="fg"><label>Телефон / Telegram</label><input type="text" id="cc" placeholder="+7 или @username"></div>
+  </div>
+</div>
+
+<div class="sw">
+  <span class="si">🔍</span>
+  <input type="text" id="sri" placeholder="Поиск товара..." oninput="flt()">
+</div>
+
+<div class="cps" id="cps">
+  <div class="cp ac" style="background:#1a1a2e;border-color:#1a1a2e;color:#fff" onclick="fb('all',this)">Все</div>
+</div>
+
+<div id="pl"></div>
+<div class="nt">Скидки: ОПТ30тр −15% · ОПТ60тр −25% · ОПТ100тр −35%</div>
+
+<div class="ov" id="ov" onclick="ocl(event)">
+  <div class="md">
+    <button class="xb" onclick="clM()">✕</button>
+    <div class="mh"></div>
+    <div id="mc"></div>
+  </div>
+</div>
+
+<script>
+const D=[{"type":"brand","name":"SOL SOL","color":"#2E4057"},{"type":"item","art":"","name":"Кератин Sol Sol Ethnic 500 мл","price":5000,"p30":4250,"p60":3750,"p100":3250,"brand":"SOL SOL","color":"#2E4057"},{"type":"item","art":"","name":"Кератин Sol Sol Glow 500 мл","price":5000,"p30":4250,"p60":3750,"p100":3250,"brand":"SOL SOL","color":"#2E4057"},{"type":"item","art":"","name":"Кератин Sol Sol Collagen 500 мл","price":5000,"p30":4250,"p60":3750,"p100":3250,"brand":"SOL SOL","color":"#2E4057"},{"type":"item","art":"","name":"Финализатор Sol Sol Leave In 300 мл","price":2000,"p30":1700,"p60":1500,"p100":1300,"brand":"SOL SOL","color":"#2E4057"},{"type":"item","art":"","name":"Рабочий состав Sol Sol Primer 300 мл","price":2000,"p30":1700,"p60":1500,"p100":1300,"brand":"SOL SOL","color":"#2E4057"},{"type":"item","art":"","name":"Рабочий состав Sol Sol Filler 300 мл","price":2000,"p30":1700,"p60":1500,"p100":1300,"brand":"SOL SOL","color":"#2E4057"},{"type":"item","art":"","name":"Восстанавливающий спрей Sol Sol Restorer 300 мл","price":2500,"p30":2125,"p60":1875,"p100":1625,"brand":"SOL SOL","color":"#2E4057"},{"type":"brand","name":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"NUTRIMAX","color":"#375623"},{"type":"item","art":"2055","name":"Кератин HH Nutrimax 150 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"2056","name":"Кератин HH Nutrimax 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"2054","name":"Кератин HH Nutrimax Lumine 150 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"2053","name":"Кератин HH Nutrimax Lumine 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"FIJI","color":"#375623"},{"type":"item","art":"2057","name":"Кератин HH Fiji 150 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"2058","name":"Кератин HH Fiji 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"BB PLASTIA","color":"#375623"},{"type":"item","art":"995","name":"Кератин HH BB Plastia 150 мл","price":2000,"p30":1700,"p60":1500,"p100":1300,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"993","name":"Кератин HH BB Plastia 500 мл","price":6000,"p30":5100,"p60":4500,"p100":3900,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"MACADAMIA GLOSS","color":"#375623"},{"type":"item","art":"1216","name":"Кератин HH Macadamia Gloss 150 мл","price":1800,"p30":1530,"p60":1350,"p100":1170,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"1217","name":"Кератин HH Macadamia Gloss 500 мл","price":6000,"p30":5100,"p60":4500,"p100":3900,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"SMART DEFINITIV","color":"#375623"},{"type":"item","art":"1226","name":"Кератин HH Smart Definitiv 150 мл","price":1800,"p30":1530,"p60":1350,"p100":1170,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"1227","name":"Кератин HH Smart Definitiv 500 мл","price":5300,"p30":4505,"p60":3975,"p100":3445,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"MIX SHINE PROTEIN","color":"#375623"},{"type":"item","art":"1265","name":"Кератин HH Mix Shine Protein 150 мл","price":2000,"p30":1700,"p60":1500,"p100":1300,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"1266","name":"Кератин HH Mix Shine Protein 500 мл","price":6000,"p30":5100,"p60":4500,"p100":3900,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"OLEO M","color":"#375623"},{"type":"item","art":"870","name":"Кератин HH Oleo M Intensive 150 мл","price":2000,"p30":1700,"p60":1500,"p100":1300,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"863","name":"Кератин HH Oleo M Intensive 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"COFFEE SMASH","color":"#375623"},{"type":"item","art":"859","name":"Кератин HH Coffee Smash Reconstructor 150 мл","price":2000,"p30":1700,"p60":1500,"p100":1300,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"850","name":"Кератин HH Coffee Smash Reconstructor 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"COLLAGEN","color":"#375623"},{"type":"item","art":"1172","name":"Кератин HH Collagen 300 мл","price":3600,"p30":3060,"p60":2700,"p100":2340,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"1263","name":"Кератин HH Collagen 500 гр","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"TOTEM","color":"#375623"},{"type":"item","art":"2407","name":"Ботокс HH Totem 500 мл","price":5000,"p30":4250,"p60":3750,"p100":3250,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"COLLAGEN PUMP UP","color":"#375623"},{"type":"item","art":"1233","name":"Ботокс HH Collagen Pump UP 300 мл","price":2400,"p30":2040,"p60":1800,"p100":1560,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"1234","name":"Ботокс HH Collagen Pump Up 500 мл","price":3100,"p30":2635,"p60":2325,"p100":2015,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"B-SHINE","color":"#375623"},{"type":"item","art":"845","name":"Ботокс HH B-Shine Restorer Blue 150 мл","price":2000,"p30":1700,"p60":1500,"p100":1300,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"835","name":"Ботокс HH B-Shine Restorer Blue 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"846","name":"Ботокс HH B-Shine Restorer White 150 мл","price":2000,"p30":1700,"p60":1500,"p100":1300,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"836","name":"Ботокс HH B-Shine Restorer White 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"SPA","color":"#375623"},{"type":"item","art":"2185","name":"Ботокс HH SPA ANTI-AGEING 500 гр","price":3200,"p30":2720,"p60":2400,"p100":2080,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"BLOOM","color":"#375623"},{"type":"item","art":"2111","name":"Комплект HH Bloom 500мл/300мл/460гр  ★АКЦИЯ","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"HYALURONIC BTX","color":"#375623"},{"type":"item","art":"1236","name":"Ботокс Hyaluronic BTX 300 мл","price":2300,"p30":1955,"p60":1725,"p100":1495,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"1237","name":"Ботокс Hyaluronic BTX 500 мл","price":3000,"p30":2550,"p60":2250,"p100":1950,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"SOS BOTOX","color":"#375623"},{"type":"item","art":"2052","name":"Ботокс HH SOS Botox 150 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"2051","name":"Ботокс HH SOS Botox 500 мл","price":3500,"p30":2975,"p60":2625,"p100":2275,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"2481","name":"Ботокс HH SOS Botox Light 150 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"2406","name":"Ботокс HH SOS Botox Light 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"sub","name":"SOS TREATMENT / НАНОПЛАСТИКА / ВЫПРЯМЛЕНИЕ","color":"#375623"},{"type":"item","art":"","name":"Холодное восстановление HH SOS Treatment 220 мл","price":2200,"p30":1870,"p60":1650,"p100":1430,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"","name":"Нанопластика HH Blinda Coiffer 500 мл","price":4000,"p30":3400,"p60":3000,"p100":2600,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"item","art":"2482","name":"Система выпрямления HH Rectilinear 118/118 мл","price":1800,"p30":1530,"p60":1350,"p100":1170,"brand":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"type":"brand","name":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"sub","name":"ULTRA","color":"#7B3F00"},{"type":"item","art":"2123","name":"Шампунь глубокой очистки BB Gloss ULTRA 500 мл","price":1000,"p30":850,"p60":750,"p100":650,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2116","name":"Кератин BB Gloss ULTRA 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2119","name":"Маска завершающая BB Gloss ULTRA 500 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"sub","name":"ACAI BOOM","color":"#7B3F00"},{"type":"item","art":"2124","name":"Шампунь глубокой очистки BB Gloss ACAI BOOM 500 мл","price":1000,"p30":850,"p60":750,"p100":650,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2115","name":"Кератин BB Gloss ACAI BOOM 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2120","name":"Маска завершающая BB Gloss ACAI BOOM 500 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"sub","name":"BLOWOUT BTX","color":"#7B3F00"},{"type":"item","art":"2117","name":"Ботокс BB Gloss Blowout BTX 500 мл","price":3500,"p30":2975,"p60":2625,"p100":2275,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2125","name":"Маска завершающая BB Gloss Blowout BTX 500 мл","price":990,"p30":842,"p60":743,"p100":644,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"sub","name":"COFFEE","color":"#7B3F00"},{"type":"item","art":"2195","name":"Шампунь глубокой очистки BB Gloss Coffee 500 мл","price":1000,"p30":850,"p60":750,"p100":650,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2118","name":"Кератин BB Gloss Coffee 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2121","name":"Маска завершающая BB Gloss Coffee 500 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"sub","name":"BIOTINA / QUERATINA / COLLAGENO","color":"#7B3F00"},{"type":"item","art":"2308","name":"Ботокс жидкий BB Gloss Biotina 300 мл","price":2500,"p30":2125,"p60":1875,"p100":1625,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2309","name":"Кератин BB Gloss Queratina 500 мл","price":4000,"p30":3400,"p60":3000,"p100":2600,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2310","name":"Кератин BB Gloss Collageno 500 мл","price":4000,"p30":3400,"p60":3000,"p100":2600,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"sub","name":"MAGIC LISS / ФИНАЛИЗАТОР / ТЕРМОЗАЩИТА","color":"#7B3F00"},{"type":"item","art":"2408","name":"Нанопластика BB Gloss Magic Liss 500 мл","price":3500,"p30":2975,"p60":2625,"p100":2275,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2490","name":"Финализатор BB Gloss Blindagem 100 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2491","name":"Термозащита BB Gloss Glow Boost 150 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"sub","name":"VOLUMIZER / SPLIT FIX / ПОДЛОЖКИ","color":"#7B3F00"},{"type":"item","art":"491","name":"Комплект для прикорневого объема Volumizer by BB Gloss 110/110 мл","price":1100,"p30":935,"p60":825,"p100":715,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2187","name":"Восстановление секущихся кончиков BB Gloss SPLIT FIX 250 мл","price":2500,"p30":2125,"p60":1875,"p100":1625,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2188","name":"Подложка кислая BB Gloss Acido Protecao 250 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2190","name":"Подложка липидная BB Gloss Lipidic Protecao 250 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2191","name":"Подложка протеиновая BB Gloss Proteina Protecao 250 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2189","name":"Подложка кератиновая BB Gloss Queratina Protecao 250 мл","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"2331","name":"Шампунь стабилизирующий BB Gloss PH Estabilizador 500 мл","price":900,"p30":765,"p60":675,"p100":585,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"item","art":"107","name":"Масло аргановое BB Gloss 50 мл","price":650,"p30":553,"p60":488,"p100":423,"brand":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"type":"brand","name":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"sub","name":"НАНОПЛАСТИКА / БОТОКС / КЕРАТИН","color":"#4A235A"},{"type":"item","art":"1349","name":"Нанопластика IQ Hair Amora Shake Protein 500 мл","price":4000,"p30":3400,"p60":3000,"p100":2600,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"item","art":"1350","name":"Нанопластика IQ Hair Amora Shake Protein 1000 мл","price":7000,"p30":5950,"p60":5250,"p100":4550,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"item","art":"1351","name":"Ботокс IQ Hair Buriti Boom Betaplastia 500 мл","price":3500,"p30":2975,"p60":2625,"p100":2275,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"item","art":"1531","name":"Кератин IQ Hair Coffee Shake 500 мл","price":3500,"p30":2975,"p60":2625,"p100":2275,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"sub","name":"ПОДЛОЖКИ ПРОФЕССИОНАЛЬНЫЕ","color":"#4A235A"},{"type":"item","art":"1373","name":"Подложка протеиновая IQ Hair Protein 3D 500 мл","price":3500,"p30":2975,"p60":2625,"p100":2275,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"item","art":"1374","name":"Подложка липидная IQ Hair Lipido Protector 3D 500 мл","price":3500,"p30":2975,"p60":2625,"p100":2275,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"item","art":"1471","name":"Подложка кислотная IQ Hair Nano 3D Reconstrutora 1.5 Ph 500 мл","price":1900,"p30":1615,"p60":1425,"p100":1235,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"sub","name":"ШАМПУНИ ПРОФЕССИОНАЛЬНЫЕ","color":"#4A235A"},{"type":"item","art":"2012","name":"Шампунь глубокой очистки IQ Hair PH 6.5 цветочный 500 мл","price":390,"p30":332,"p60":293,"p100":254,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"item","art":"2009","name":"Шампунь глубокой очистки IQ Hair PH 6.5 фруктовый 500 мл","price":390,"p30":332,"p60":293,"p100":254,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"item","art":"2011","name":"Шампунь глубокой очистки IQ Hair PH 8.0 цветочный 500 мл","price":390,"p30":332,"p60":293,"p100":254,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"item","art":"2010","name":"Шампунь глубокой очистки IQ Hair PH 8.0 фруктовый 500 мл","price":390,"p30":332,"p60":293,"p100":254,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"item","art":"2013","name":"Шампунь глубокой очистки IQ Hair DETOX Refreshing 500 мл","price":800,"p30":680,"p60":600,"p100":520,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"sub","name":"МАСКИ ПРОЦЕДУРНЫЕ","color":"#4A235A"},{"type":"item","art":"1473","name":"Маска протектор IQ Hair Protector Evolution 500 мл","price":1000,"p30":850,"p60":750,"p100":650,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"sub","name":"ДОМАШНИЙ УХОД","color":"#4A235A"},{"type":"item","art":"2275","name":"Термозащита IQ Hair Luminosita Brilhant Gloss Pink 60 мл","price":450,"p30":383,"p60":338,"p100":293,"brand":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"type":"brand","name":"CIVITARESE PROFESSIONAL","color":"#007B7B"},{"type":"sub","name":"AMINOPLASTIA","color":"#007B7B"},{"type":"item","art":"1790","name":"Нанопластика CIVITARESE Aminoplastia 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"CIVITARESE PROFESSIONAL","color":"#007B7B"},{"type":"sub","name":"NEW BLOWOUT","color":"#007B7B"},{"type":"item","art":"1795","name":"Кератин CIVITARESE New Blowout 150 мл","price":1600,"p30":1360,"p60":1200,"p100":1040,"brand":"CIVITARESE PROFESSIONAL","color":"#007B7B"},{"type":"item","art":"1793","name":"Кератин CIVITARESE New Blowout 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"CIVITARESE PROFESSIONAL","color":"#007B7B"},{"type":"sub","name":"ULTIMATE","color":"#007B7B"},{"type":"item","art":"1796","name":"Кератин CIVITARESE Ultimate 500 мл","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"CIVITARESE PROFESSIONAL","color":"#007B7B"},{"type":"sub","name":"CIVITARESE ХОЛОДНОЕ ВОССТАНОВЛЕНИЕ","color":"#007B7B"},{"type":"item","art":"2067","name":"Подложка аминокислотная Civitarese Aminoplazma 300 гр","price":1800,"p30":1530,"p60":1350,"p100":1170,"brand":"CIVITARESE PROFESSIONAL","color":"#007B7B"},{"type":"brand","name":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"sub","name":"BRAZILIAN NUTS","color":"#8B4513"},{"type":"item","art":"1120","name":"Ботокс Felps Brazilian Nuts 300 гр","price":2500,"p30":2125,"p60":1875,"p100":1625,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"item","art":"1121","name":"Ботокс Felps Brazilian Nuts 1000 гр","price":7900,"p30":6715,"p60":5925,"p100":5135,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"item","art":"1115","name":"Кератин Felps Brazilian Nuts 250 мл","price":2250,"p30":1913,"p60":1688,"p100":1463,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"item","art":"1118","name":"Кератин Felps Brazilian Nuts 1000 мл","price":9000,"p30":7650,"p60":6750,"p100":5850,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"sub","name":"BRAZIL CACAU","color":"#8B4513"},{"type":"item","art":"1378","name":"Ботокс Felps Brazil Cacau Botox 500 гр","price":3500,"p30":2975,"p60":2625,"p100":2275,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"item","art":"1631","name":"Кератин Felps Brazil Cacau Treatment 500 мл","price":4000,"p30":3400,"p60":3000,"p100":2600,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"sub","name":"XL TREATMENT BAMBOO","color":"#8B4513"},{"type":"item","art":"1011","name":"Ботокс Felps XL Treatment BAMBOO 300 гр","price":2600,"p30":2210,"p60":1950,"p100":1690,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"item","art":"1208","name":"Ботокс Felps XL Treatment BAMBOO 500 гр","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"sub","name":"RP PREMIUM","color":"#8B4513"},{"type":"item","art":"1382","name":"Холодное восстановление Felps RP Premium 500/500 мл","price":9000,"p30":7650,"p60":6750,"p100":5850,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"sub","name":"XMIX BANHO DE VERNIZ","color":"#8B4513"},{"type":"item","art":"580","name":"Ботокс-глянец Felps Xmix Banho de Verniz 300 гр","price":1600,"p30":1360,"p60":1200,"p100":1040,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"sub","name":"XMIX SOS TREATMENT","color":"#8B4513"},{"type":"item","art":"651","name":"Ботокс Felps Xmix SOS Treatment 1000 гр","price":5500,"p30":4675,"p60":4125,"p100":3575,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"item","art":"1144","name":"Термозащита Felps SOS LISS Express 230 мл","price":1900,"p30":1615,"p60":1425,"p100":1235,"brand":"FELPS PROFESSIONAL","color":"#8B4513"},{"type":"brand","name":"COPACABANA","color":"#2E75B6"},{"type":"item","art":"1663","name":"Ботокс Copacabana Protein Massa BTX 500 гр","price":2500,"p30":2125,"p60":1875,"p100":1625,"brand":"COPACABANA","color":"#2E75B6"},{"type":"item","art":"1664","name":"Ботокс Copacabana Brasil Cacao 500 гр","price":2500,"p30":2125,"p60":1875,"p100":1625,"brand":"COPACABANA","color":"#2E75B6"},{"type":"item","art":"1665","name":"Ботокс Copacabana Glow UP BTX Shimmer 500 мл","price":2500,"p30":2125,"p60":1875,"p100":1625,"brand":"COPACABANA","color":"#2E75B6"},{"type":"item","art":"1345","name":"Кератин Copacabana BTX Plastiar 500 мл","price":3500,"p30":2975,"p60":2625,"p100":2275,"brand":"COPACABANA","color":"#2E75B6"},{"type":"brand","name":"LET ME BE","color":"#7030A0"},{"type":"item","art":"2311","name":"Кератин Let Me Be SUPREME MASK 500 мл","price":3500,"p30":2975,"p60":2625,"p100":2275,"brand":"LET ME BE","color":"#7030A0"},{"type":"item","art":"1027","name":"Нанопластика Let Me Be PROTEIN SMOOTHING 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"LET ME BE","color":"#7030A0"},{"type":"brand","name":"FOX PROFISSIONAL","color":"#C00000"},{"type":"item","art":"1633","name":"Кератин FOX GLOSS 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"FOX PROFISSIONAL","color":"#C00000"},{"type":"item","art":"2529","name":"Кератин FOX GLOSS Redesign 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"FOX PROFISSIONAL","color":"#C00000"},{"type":"item","art":"2507","name":"Кератин FOX GLITTER 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"FOX PROFISSIONAL","color":"#C00000"},{"type":"item","art":"2508","name":"Кератин FOX PRIME Collection 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"FOX PROFISSIONAL","color":"#C00000"},{"type":"item","art":"2510","name":"Кератин FOX GLOSS New 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"FOX PROFISSIONAL","color":"#C00000"},{"type":"item","art":"1634","name":"Ботокс FOX OLEO DE MONOI 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"FOX PROFISSIONAL","color":"#C00000"},{"type":"item","art":"2509","name":"Ботокс FOX OLEO DE MONOI BLOND 500 мл","price":4500,"p30":3825,"p60":3375,"p100":2925,"brand":"FOX PROFISSIONAL","color":"#C00000"},{"type":"brand","name":"NOVEX","color":"#375623"},{"type":"item","art":"2324","name":"Маска суперфуд Novex Massa 500 гр","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"NOVEX","color":"#375623"},{"type":"item","art":"2325","name":"Маска суперфуд Novex Colageno 500 гр","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"NOVEX","color":"#375623"},{"type":"item","art":"2326","name":"Маска суперфуд Novex Cabelo & Pitaya 500 гр","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"NOVEX","color":"#375623"},{"type":"item","art":"2327","name":"Маска суперфуд Novex Macadamia 500 гр","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"NOVEX","color":"#375623"},{"type":"item","art":"2328","name":"Маска суперфуд Novex Queratina 500 гр","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"NOVEX","color":"#375623"},{"type":"item","art":"2329","name":"Маска суперфуд Novex Morango & Marshmellow 500 гр","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"NOVEX","color":"#375623"},{"type":"item","art":"2330","name":"Маска суперфуд Novex Honey 500 гр","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"NOVEX","color":"#375623"},{"type":"item","art":"2356","name":"Маска суперфуд Novex Oleo de Coco 500 гр","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"NOVEX","color":"#375623"},{"type":"item","art":"2421","name":"Маска суперфуд Novex Oleo de Argan 500 гр","price":1500,"p30":1275,"p60":1125,"p100":975,"brand":"NOVEX","color":"#375623"},{"type":"brand","name":"KERATIN REMOVER","color":"#404040"},{"type":"item","art":"2464","name":"Спрей для очищения утюжков Keratin Remover 200 мл","price":500,"p30":425,"p60":375,"p100":325,"brand":"KERATIN REMOVER","color":"#404040"}];
+const RB=[{"name":"SOL SOL","color":"#2E4057"},{"name":"HAPPY HAIR PROFESSIONAL","color":"#375623"},{"name":"BB GLOSS PROFESSIONAL","color":"#7B3F00"},{"name":"IQ HAIR PROFESSIONAL","color":"#4A235A"},{"name":"CIVITARESE PROFESSIONAL","color":"#007B7B"},{"name":"FELPS PROFESSIONAL","color":"#8B4513"},{"name":"COPACABANA","color":"#2E75B6"},{"name":"LET ME BE","color":"#7030A0"},{"name":"FOX PROFISSIONAL","color":"#C00000"},{"name":"NOVEX","color":"#375623"},{"name":"KERATIN REMOVER","color":"#404040"}];
+const qty={};
+const items=D.filter(x=>x.type==='item');
+items.forEach((it,i)=>{it._id=i;qty[i]=0});
+
+function gp(it,lv){
+  const k='p'+lv;
+  if(it[k]!=null)return it[k];
+  const pct={30:.15,60:.25,100:.35};
+  return Math.round(it.price*(1-pct[lv]));
+}
+function base(){return items.reduce((s,it)=>s+it.price*qty[it._id],0)}
+function lv(b){return b>=100000?100:b>=60000?60:b>=30000?30:0}
+function totOpt(l){return l?items.reduce((s,it)=>s+gp(it,l)*qty[it._id],0):base()}
+
+function upd(){
+  const b=base(),l=lv(b),tot=totOpt(l),cnt=items.reduce((s,it)=>s+qty[it._id],0);
+  document.getElementById('ta').textContent=tot.toLocaleString('ru')+' ₽';
+  document.getElementById('bo').disabled=cnt===0;
+  const db=document.getElementById('db');
+  if(l===100){db.className='db d100';db.textContent='✦ ОПТ 100тр — максимальная скидка'}
+  else if(l===60){db.className='db d60';db.textContent='★ ОПТ 60тр — скидка применена'}
+  else if(l===30){db.className='db d30';db.textContent='◆ ОПТ 30тр — скидка применена'}
+  else{db.className='db dn';db.textContent='До ОПТ30 не хватает '+(30000-b).toLocaleString('ru')+' ₽'}
+  const th=[0,30000,60000,100000];
+  const ci=l===0?0:l===30?1:l===60?2:3;
+  const pct2=l===100?100:Math.min(100,Math.round((b-th[ci])/(th[Math.min(ci+1,3)]-th[ci])*100));
+  document.getElementById('pf').style.width=pct2+'%';
+  items.forEach(it=>{const r=document.getElementById('r'+it._id);if(r)r.classList.toggle('hq',qty[it._id]>0)});
+}
+
+function chg(id,d){qty[id]=Math.max(0,(qty[id]||0)+d);const i=document.getElementById('q'+id);if(i)i.value=qty[id];upd()}
+function sq(id,v){qty[id]=Math.max(0,parseInt(v)||0);upd()}
+
+let aB='all',ps=null;
+function render(search=''){
+  ps=null;
+  const list=document.getElementById('pl');list.innerHTML='';
+  const s=search.toLowerCase().trim();
+  const groups=[];let cur=null;
+  D.forEach(e=>{
+    if(e.type==='brand'){cur={...e,ch:[]};groups.push(cur)}
+    else if(cur)cur.ch.push(e);
+  });
+  groups.forEach(g=>{
+    if(aB!=='all'&&g.name!==aB)return;
+    const mi=g.ch.filter(x=>x.type==='item'&&(!s||x.name.toLowerCase().includes(s)));
+    if(!mi.length)return;
+    const sec=document.createElement('div');sec.className='bs';
+    const hdr=document.createElement('div');hdr.className='bh';hdr.style.background=g.color;
+    hdr.innerHTML=g.name+'<span class="ar">▾</span>';
+    const body=document.createElement('div');body.className='bi';
+    hdr.onclick=()=>{hdr.classList.toggle('cl');body.classList.toggle('cl')};
+    sec.appendChild(hdr);
+    let ls=null;
+    g.ch.forEach(ch=>{
+      if(ch.type==='sub'){ls=ch.name;return}
+      if(s&&!ch.name.toLowerCase().includes(s))return;
+      if(ls&&ls!==ps){const sh=document.createElement('div');sh.className='sh';sh.textContent=ls;body.appendChild(sh);ps=ls}
+      const p30=gp(ch,30),p60=gp(ch,60),p100=gp(ch,100);
+      const row=document.createElement('div');row.className='pi';row.id='r'+ch._id;
+      if(qty[ch._id]>0)row.classList.add('hq');
+      row.innerHTML=`<div class="pin">
+        <div class="pn">${ch.name}</div>
+        <div class="pp">
+          <span class="rr">${ch.price.toLocaleString('ru')} ₽</span>
+          <span class="po p30">30т: ${p30.toLocaleString('ru')}</span>
+          <span class="po p60">60т: ${p60.toLocaleString('ru')}</span>
+          <span class="po p100">100т: ${p100.toLocaleString('ru')}</span>
+        </div>
+      </div>
+      <div class="qc">
+        <button class="qb m" onclick="chg(${ch._id},-1)">−</button>
+        <input class="qi" id="q${ch._id}" type="number" min="0" value="${qty[ch._id]}" onchange="sq(${ch._id},this.value)">
+        <button class="qb p" onclick="chg(${ch._id},1)">+</button>
+      </div>`;
+      body.appendChild(row);
+    });
+    sec.appendChild(body);list.appendChild(sec);
+  });
+}
+
+function flt(){render(document.getElementById('sri').value)}
+function fb(b,el){
+  aB=b;
+  document.querySelectorAll('.cp').forEach(c=>{c.classList.remove('ac');c.style.background='';c.style.borderColor='';c.style.color=''});
+  el.classList.add('ac');
+  const rb=RB.find(x=>x.name===b);
+  const col=b==='all'?'#1a1a2e':(rb?rb.color:'#444');
+  el.style.background=col;el.style.borderColor=col;el.style.color='#fff';
+  render(document.getElementById('sri').value);
+}
+
+RB.forEach(b=>{
+  const c=document.createElement('div');c.className='cp';
+  c.textContent=b.name.replace(/ PROFESSIONAL/,'').replace(/ PROFISSIONAL/,'');
+  c.onclick=()=>fb(b.name,c);
+  document.getElementById('cps').appendChild(c);
+});
+
+function bldTxt(name,contact,ordered,l,tot,b){
+  const disc=l?'ОПТ'+l+'тр (скидка '+(l===30?15:l===60?25:35)+'%)':'без скидки';
+  let lines=[];
+  if(name)lines.push('👤 '+name);
+  if(contact)lines.push('📞 '+contact);
+  lines.push('📅 '+new Date().toLocaleDateString('ru'),'','📦 ПОЗИЦИИ:');
+  ordered.forEach(it=>{
+    const op=l?gp(it,l):it.price;
+    const art=it.art?` (арт. ${it.art})`:'';
+    lines.push(`• ${it.name}${art} — ${qty[it._id]} шт × ${op.toLocaleString('ru')} ₽ = ${(op*qty[it._id]).toLocaleString('ru')} ₽`);
+  });
+  lines.push('','💰 РРЦ без скидки: '+b.toLocaleString('ru')+' ₽');
+  lines.push('🏷️ Скидка: '+disc);
+  lines.push('✅ К ОПЛАТЕ: '+tot.toLocaleString('ru')+' ₽');
+  return lines.join('\n');
+}
+
+function openM(){
+  const b=base(),l=lv(b),tot=totOpt(l);
+  const name=document.getElementById('cn').value.trim();
+  const contact=document.getElementById('cc').value.trim();
+  const ordered=items.filter(it=>qty[it._id]>0);
+  if(!ordered.length)return;
+
+  let html='';
+  if(name)html+=`<div class="csum">👤 ${name}${contact?' · '+contact:''}</div>`;
+  html+=`<h2>Заказ (${ordered.length} позиций)</h2>`;
+  ordered.forEach(it=>{
+    const op=l?gp(it,l):it.price;
+    html+=`<div class="oi">
+      <div><div class="on">${it.name}</div>
+      <div class="od">${it.price.toLocaleString('ru')} ₽ × ${qty[it._id]} шт → ${op.toLocaleString('ru')} ₽/шт</div></div>
+      <div class="ot">${(op*qty[it._id]).toLocaleString('ru')} ₽</div>
+    </div>`;
+  });
+  const dtext=l?`Скидка ОПТ${l}тр (−${l===30?15:l===60?25:35}%)`:'Без скидки';
+  html+=`<div class="mt">
+    <div class="mr"><span>РРЦ (без скидки)</span><span>${b.toLocaleString('ru')} ₽</span></div>
+    <div class="mr"><span>${dtext}</span><span>−${(b-tot).toLocaleString('ru')} ₽</span></div>
+    <div class="mr fn"><span>К оплате</span><span>${tot.toLocaleString('ru')} ₽</span></div>
+  </div>`;
+
+  const txt=bldTxt(name,contact,ordered,l,tot,b);
+  const enc=encodeURIComponent(txt);
+
+  html+=`
+    <button class="sb tg" onclick="window.open('https://t.me/share/url?url=&text=${enc}','_blank')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.61c-.15.672-.546.836-1.107.52l-3.07-2.262-1.482 1.426c-.164.163-.3.3-.615.3l.22-3.11 5.663-5.117c.246-.22-.054-.342-.382-.122L7.26 14.69l-3.02-.944c-.657-.206-.67-.657.138-.972l11.79-4.547c.546-.198 1.025.133.848.97l-.454.051z"/></svg>
+      Отправить в Telegram
+    </button>
+    <button class="sb wa" onclick="window.open('https://wa.me/?text=${enc}','_blank')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Отправить в WhatsApp
+    </button>
+    <button class="sb cp2" onclick="cpTxt(decodeURIComponent('${enc}'))">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Скопировать текст заказа
+    </button>`;
+
+  document.getElementById('mc').innerHTML=html;
+  document.getElementById('ov').classList.add('op');
+}
+
+function cpTxt(t){
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert('Скопировано!')).catch(()=>fb2(t))}
+  else{fb2(t)}
+  function fb2(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);alert('Скопировано!')}
+}
+function clM(){document.getElementById('ov').classList.remove('op')}
+function ocl(e){if(e.target===document.getElementById('ov'))clM()}
+render();
+</script>
+</body>
+</html>
